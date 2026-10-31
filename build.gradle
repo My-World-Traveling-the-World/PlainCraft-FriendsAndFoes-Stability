@@ -1,0 +1,43 @@
+plugins {
+    id 'fabric-loom' version '1.16.3'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // 部署 jar 与反编译源码都是 intermediary 命名（class_XXXX / method_XXXX），
+    // 所以映射必须用 intermediary：源码里的中间名就是合法标识符，一处都不用改。
+    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly 'net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7'
+    // 上游 Friends&Foes（CopperGolemEntity / AnimationHolder 需要编译期可见）。
+    // 只 compileOnly：运行时由客户端 mods 里的真实 friendsandfoes 提供。
+    compileOnly files("D:/minecraft/Plain Craft Launcher 2/.minecraft/versions/【云游四海】WAYFARING/mods/friendsandfoes-fabric-4.0.26+mc1.21.1.jar")
+
+}
+
+// 资源按字节原样进包：不做 expand/过滤，保证 fabric.mod.json 与 lang/json 与部署件一致。
+processResources {
+    filesMatching('fabric.mod.json') { }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs << '-Xmaxerrs' << '2000'
+    it.options.compilerArgs << '-proc:none'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
