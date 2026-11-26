@@ -21,7 +21,11 @@ dependencies {
     compileOnly 'net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7'
     // 上游 Friends&Foes（CopperGolemEntity / AnimationHolder 需要编译期可见）。
     // 只 compileOnly：运行时由客户端 mods 里的真实 friendsandfoes 提供。
-    compileOnly files("D:/minecraft/Plain Craft Launcher 2/.minecraft/versions/【云游四海】WAYFARING/mods/friendsandfoes-fabric-4.0.26+mc1.21.1.jar")
+    def upstreamJar = providers.gradleProperty('friendsAndFoesJar')
+    if (!upstreamJar.isPresent() || !file(upstreamJar.get()).isFile()) {
+        throw new GradleException('请通过 -PfriendsAndFoesJar 指定上游 Fabric 发行 JAR')
+    }
+    compileOnly files(upstreamJar.get())
 
 }
 
