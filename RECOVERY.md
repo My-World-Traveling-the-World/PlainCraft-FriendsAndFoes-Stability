@@ -8,7 +8,7 @@
 | 项 | 值 |
 | --- | --- |
 | 部署 jar | `[防崩补丁][铜傀儡动画修补补丁]plaincraft-friendsandfoes-stability-0.1.0-local.jar` |
-| 完整路径 | `D:\minecraft\Plain Craft Launcher 2\.minecraft\versions\【云游四海】WAYFARING\mods\[防崩补丁][铜傀儡动画修补补丁]plaincraft-friendsandfoes-stability-0.1.0-local.jar` |
+| 完整路径 | 整合包客户端 `mods/[防崩补丁][铜傀儡动画修补补丁]plaincraft-friendsandfoes-stability-0.1.0-local.jar` |
 | 字节数 | 2523 |
 | SHA-256 | `b719bb17b1aa9df3809f60cc3719c1d69a9a68e6a1fd40c8cc7d526733333c35` |
 | mod id | 见 `src/main/resources/fabric.mod.json` |
